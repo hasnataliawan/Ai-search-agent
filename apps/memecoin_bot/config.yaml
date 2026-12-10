@@ -1,0 +1,44 @@
+# memebot settings. Anything left out uses the defaults in memebot/config.py.
+# Start in paper mode. Live mode also needs 20 finished paper trades and an env var (see README).
+
+mode: paper                 # paper | live
+
+rpc:
+  # The public RPC is slow and rate-limited. A free key from an RPC provider (Helius, QuickNode,
+  # Triton, ...) works much better. Put the full URL with your key here.
+  url: https://api.mainnet-beta.solana.com
+
+social:
+  provider: none            # none | x_api  (x_api needs X_BEARER_TOKEN in your environment; paid API)
+  min_prescore: 55          # only spend X API calls on tokens already scoring this high
+  max_calls_per_hour: 60
+
+budget:
+  start_usd: 10             # paper bankroll, and the hard cap live mode may ever use
+  trade_usd: 3              # size of each buy
+  max_open: 2
+  max_daily_loss_usd: 5     # bot pauses buying after losing this much in 24h
+  max_trades_per_hour: 10
+
+exits:
+  take_profit_x: 2.0        # sell when the position is worth 2x what you paid, after fees
+  take_profit_sell_fraction: 1.0   # 1.0 = sell everything at 2x; 0.5 = sell half, let the rest ride
+  stop_loss_pct: -35
+  max_hold_s: 600           # sell after 10 minutes no matter what
+
+filters:
+  max_dev_buy_pct: 8
+  max_bundle_pct: 15
+  max_top_holder_pct: 6
+  max_entry_mcap_usd: 40000 # don't buy coins that already ran
+
+buy_threshold: 65           # score 0-100 needed to buy (the learner may change this in paper mode)
+
+learning:
+  enabled: true
+  auto_apply_in_paper: true
+  auto_apply_in_live: false # in live mode the learner only proposes; you decide
+
+dashboard:
+  host: 127.0.0.1           # keep it local; set MEMEBOT_DASHBOARD_TOKEN before exposing it
+  port: 8787

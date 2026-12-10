@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>memebot desk</title>
+<style>
+  :root {
+    --bg: #0e1116; --panel: #151a21; --line: #232a33; --text: #d7dde5; --muted: #8592a3;
+    --green: #3ccf91; --red: #ff6b6b; --amber: #f5b84a; --blue: #6aa9ff; --violet: #b38cff;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 13px/1.45 system-ui, -apple-system, Segoe UI, sans-serif; }
+  header { display: flex; align-items: center; gap: 14px; padding: 12px 18px; border-bottom: 1px solid var(--line); position: sticky; top: 0; background: var(--bg); z-index: 2; flex-wrap: wrap; }
+  h1 { font-size: 15px; margin: 0; letter-spacing: .02em; }
+  .badge { padding: 2px 8px; border-radius: 4px; font-weight: 600; font-size: 11px; letter-spacing: .06em; }
+  .paper { background: #1f3a5c; color: var(--blue); }
+  .live { background: #5c1f1f; color: var(--red); }
+  .dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; margin-right: 6px; }
+  .muted { color: var(--muted); }
+  .spacer { flex: 1; }
+  button { background: var(--panel); color: var(--text); border: 1px solid var(--line); border-radius: 6px; padding: 6px 12px; cursor: pointer; font: inherit; }
+  button:hover { border-color: var(--muted); }
+  button.danger { border-color: #6b2b2b; color: var(--red); }
+  main { padding: 14px 18px; display: grid; gap: 14px; grid-template-columns: repeat(12, 1fr); }
+  .kpis { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+  .kpi { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; }
+  .kpi .label { color: var(--muted); font-size: 11px; text-transform: uppercase; letter-spacing: .06em; }
+  .kpi .value { font: 600 20px/1.3 var(--mono); margin-top: 2px; }
+  .kpi .sub { color: var(--muted); font-size: 11px; }
+  section { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; overflow: hidden; min-width: 0; }
+  section h2 { font-size: 12px; text-transform: uppercase; letter-spacing: .07em; color: var(--muted); margin: 0; padding: 10px 12px; border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; }
+  .w12 { grid-column: span 12; } .w8 { grid-column: span 8; } .w7 { grid-column: span 7; } .w5 { grid-column: span 5; } .w4 { grid-column: span 4; }
+  @media (max-width: 1100px) { .w8, .w7, .w5, .w4 { grid-column: span 12; } }
+  .scroll { max-height: 420px; overflow: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 12px; }
+  th, td { padding: 6px 10px; text-align: left; border-bottom: 1px solid var(--line); white-space: nowrap; }
+  th { color: var(--muted); font-weight: 500; position: sticky; top: 0; background: var(--panel); }
+  td.num, th.num { text-align: right; font-family: var(--mono); }
+  td.reason { white-space: normal; max-width: 360px; color: var(--muted); }
+  .pos { color: var(--green); } .neg { color: var(--red); }
+  .tag { font-size: 10px; font-weight: 700; padding: 1px 6px; border-radius: 3px; letter-spacing: .05em; }
+  .t-buy { background: #173d2c; color: var(--green); } .t-reject { background: #3d1c1c; color: var(--red); }
+  .t-skip { background: #3d3317; color: var(--amber); } .t-watching, .t-new { background: #1f2a3d; color: var(--blue); }
+  .t-awaiting_social { background: #2c1f3d; color: var(--violet); }
+  .bar { height: 6px; background: var(--line); border-radius: 3px; width: 70px; display: inline-block; vertical-align: middle; }
+  .bar > i { display: block; height: 100%; border-radius: 3px; }
+  .parts { display: inline-flex; gap: 3px; vertical-align: middle; }
+  .parts i { width: 6px; height: 14px; background: var(--line); border-radius: 2px; position: relative; overflow: hidden; display: inline-block; }
+  .parts i b { position: absolute; bottom: 0; left: 0; right: 0; background: var(--blue); }
+  a { color: var(--blue); text-decoration: none; } a:hover { text-decoration: underline; }
+  .empty { padding: 16px 12px; color: var(--muted); }
+  .gate { display: flex; align-items: center; gap: 8px; padding: 5px 12px; }
+  .gate .g { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .gate .hb { height: 6px; background: #3d1c1c; border-radius: 3px; }
+  pre { margin: 0; padding: 10px 12px; font: 11px/1.5 var(--mono); color: var(--muted); white-space: pre-wrap; }
+  .banner { grid-column: 1 / -1; padding: 10px 12px; border-radius: 8px; border: 1px solid #6b5a2b; background: #2b2412; color: var(--amber); display: none; }
+</style>
+</head>
+<body>
+<header>
+  <h1>memebot desk</h1>
+  <span id="mode" class="badge paper">PAPER</span>
+  <span><span id="feeddot" class="dot" style="background:#555"></span><span id="feed" class="muted">feed…</span></span>
+  <span class="muted">SOL $<span id="sol">–</span></span>
+  <span class="muted">up <span id="uptime">–</span></span>
+  <span class="spacer"></span>
+  <span id="status" class="muted"></span>
+  <button id="pauseBtn">Pause</button>
+  <button id="resumeBtn">Resume</button>
+  <button id="killBtn" class="danger">Kill switch</button>
+</header>
+<main>
+  <div id="banner" class="banner"></div>
+  <div class="kpis">
+    <div class="kpi"><div class="label">Bankroll</div><div class="value" id="k_bank">–</div><div class="sub" id="k_bank_sub"></div></div>
+    <div class="kpi"><div class="label">Realized PnL</div><div class="value" id="k_pnl">–</div><div class="sub" id="k_pnl_sub"></div></div>
+    <div class="kpi"><div class="label">Last 24h PnL</div><div class="value" id="k_day">–</div><div class="sub">daily loss limit applies</div></div>
+    <div class="kpi"><div class="label">Win rate</div><div class="value" id="k_wr">–</div><div class="sub" id="k_wr_sub"></div></div>
+    <div class="kpi"><div class="label">Tokens seen</div><div class="value" id="k_seen">–</div><div class="sub" id="k_seen_sub"></div></div>
+    <div class="kpi"><div class="label">Decisions</div><div class="value" id="k_dec">–</div><div class="sub">buy / skip / reject</div></div>
+  </div>
+
+  <section class="w7"><h2>Open positions <span id="openCount"></span></h2><div id="positions"></div></section>
+  <section class="w5"><h2>Scoring now <span class="muted">before a decision</span></h2><div class="scroll" id="watching"></div></section>
+
+  <section class="w8"><h2>Live decisions <span class="muted">every scored token</span></h2><div class="scroll" id="decisions"></div></section>
+  <section class="w4"><h2>Why tokens were rejected <span class="muted">24h</span></h2><div class="scroll" id="gates"></div></section>
+
+  <section class="w7"><h2>Closed trades</h2><div class="scroll" id="closed"></div></section>
+  <section class="w5"><h2>Self-improvement <span id="learnAt" class="muted"></span></h2><div id="learner"></div></section>
+
+  <section class="w12"><h2>Events</h2><div class="scroll" id="events" style="max-height:220px"></div></section>
+</main>
+<script>
+const qs = new URLSearchParams(location.search);
+const TOKEN = qs.get("token") || "";
+const MINT_RE = /^[1-9A-HJ-NP-Za-km-z]{32,44}$/;
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const usd = (v, sign) => v == null ? "–" : (sign && v > 0 ? "+" : "") + (v < 0 ? "-$" : "$") + Math.abs(v).toFixed(2);
+const cls = (v) => v > 0 ? "pos" : v < 0 ? "neg" : "";
+const ago = (s) => s < 60 ? `${Math.round(s)}s` : s < 3600 ? `${Math.floor(s/60)}m${String(Math.round(s%60)).padStart(2,"0")}` : `${Math.floor(s/3600)}h${String(Math.floor(s%3600/60)).padStart(2,"0")}`;
+const time = (t) => new Date(t * 1000).toLocaleTimeString([], {hour: "2-digit", minute: "2-digit", second: "2-digit"});
+const coin = (mint, sym) => MINT_RE.test(mint || "")
+  ? `<a href="https://pump.fun/coin/${mint}" target="_blank" rel="noopener noreferrer">${esc(sym || mint.slice(0, 6))}</a>`
+  : esc(sym || "?");
+const scoreBar = (s) => s == null ? "–" : `<span class="bar"><i style="width:${Math.max(0, Math.min(100, s))}%;background:${s >= 65 ? "var(--green)" : s >= 50 ? "var(--amber)" : "var(--red)"}"></i></span> <span style="font-family:var(--mono)">${s.toFixed(0)}</span>`;
+const PARTS = ["momentum", "distribution", "dev", "metadata", "social"];
+const parts = (c) => `<span class="parts" title="${PARTS.map(p => `${p}: ${c && c[p] != null ? (c[p]*100).toFixed(0) : "n/a"}`).join(" | ")}">` +
+  PARTS.map(p => `<i><b style="height:${c && c[p] != null ? c[p] * 100 : 0}%"></b></i>`).join("") + "</span>";
+const table = (head, rows, empty) => rows.length
+  ? `<table><thead><tr>${head.map(h => `<th class="${h.startsWith("#") ? "num" : ""}">${esc(h.replace(/^#/, ""))}</th>`).join("")}</tr></thead><tbody>${rows.join("")}</tbody></table>`
+  : `<div class="empty">${esc(empty)}</div>`;
+
+async function api(path, method = "GET") {
+  const r = await fetch(path + (TOKEN ? `?token=${encodeURIComponent(TOKEN)}` : ""), {method});
+  if (!r.ok) throw new Error(`${r.status}`);
+  return r.json();
+}
+
+function render(s) {
+  const live = s.mode === "live";
+  $("mode").textContent = live ? "LIVE" : "PAPER";
+  $("mode").className = "badge " + (live ? "live" : "paper");
+  const f = s.feed || {};
+  const fresh = f.connected && f.last_message_s != null && f.last_message_s < 30;
+  $("feeddot").style.background = fresh ? "var(--green)" : f.connected ? "var(--amber)" : "var(--red)";
+  $("feed").textContent = f.connected ? `feed ${f.messages ?? 0} msgs · ${f.subscribed_tokens ?? 0} subs` : (f.mode === "replay" ? "replay" : "feed disconnected");
+  $("sol").textContent = s.sol_usd;
+  $("uptime").textContent = ago(s.uptime_s || 0);
+  $("status").innerHTML = s.killed ? '<span class="neg">KILLED</span>' : s.paused ? `<span style="color:var(--amber)">paused · ${esc(s.pause_reason)}</span>` : s.cooldown_s ? `<span style="color:var(--amber)">cooldown ${s.cooldown_s}s</span>` : '<span class="pos">trading</span>';
+  const banner = [];
+  if (s.social_provider === "none") banner.push("X/Twitter checks are OFF (no API key): the social part of the score is skipped.");
+  if (f.connected === false && f.mode !== "replay") banner.push("Feed is not connected: no new tokens are being scanned.");
+  $("banner").style.display = banner.length ? "block" : "none";
+  $("banner").textContent = banner.join("  ");
+
+  $("k_bank").textContent = usd(s.bankroll_usd);
+  $("k_bank_sub").textContent = `start $${s.start_usd} · free cash`;
+  $("k_pnl").innerHTML = `<span class="${cls(s.realized_pnl_usd)}">${usd(s.realized_pnl_usd, true)}</span>`;
+  $("k_pnl_sub").textContent = `${s.closed_trades} closed trades`;
+  $("k_day").innerHTML = `<span class="${cls(s.daily_pnl_usd)}">${usd(s.daily_pnl_usd, true)}</span>`;
+  $("k_wr").textContent = s.win_rate == null ? "–" : `${s.win_rate}%`;
+  $("k_wr_sub").textContent = `${s.counts.wins || 0} wins / ${s.counts.losses || 0} losses`;
+  $("k_seen").textContent = s.counts.seen || 0;
+  $("k_seen_sub").textContent = `${s.tracked} tracked now`;
+  $("k_dec").textContent = `${s.counts.buy || 0} / ${s.counts.skip || 0} / ${s.counts.reject || 0}`;
+
+  $("openCount").textContent = s.positions.length ? `${s.positions.length} open` : "";
+  $("positions").innerHTML = table(["Coin", "#Held", "#Cost SOL", "#Now", "#Peak", "#PnL", "#Mcap", "Status"], s.positions.map(p =>
+    `<tr><td>${coin(p.mint, p.symbol)}</td><td class="num">${ago(p.age_s)}</td><td class="num">${p.cost_sol.toFixed(4)}</td>
+     <td class="num ${cls(p.mult - 1)}">${p.mult.toFixed(2)}x</td><td class="num">${p.peak_mult.toFixed(2)}x</td>
+     <td class="num ${cls(p.pnl_usd)}">${usd(p.pnl_usd, true)}</td><td class="num">${p.mcap_usd != null ? "$" + p.mcap_usd.toLocaleString() : "–"}</td>
+     <td>${p.closing ? `<span class="tag t-skip">SELLING</span> ${esc(p.closing)}` : p.tp_done ? '<span class="tag t-buy">TP HIT</span>' : '<span class="tag t-watching">HOLD</span>'}</td></tr>`), "No open positions.");
+
+  $("watching").innerHTML = table(["Coin", "Status", "Score", "#Buyers", "#Mcap", "#Age"], s.watching.map(w =>
+    `<tr><td>${coin(w.mint, w.symbol)}</td><td><span class="tag t-${esc(w.status)}">${esc(w.status.replace("_", " "))}</span></td>
+     <td>${scoreBar(w.score)}</td><td class="num">${w.buyers}</td><td class="num">$${w.mcap_usd.toLocaleString()}</td><td class="num">${ago(w.age_s)}</td></tr>`), "Waiting for new launches…");
+
+  $("decisions").innerHTML = table(["Time", "Coin", "Decision", "Score", "Parts", "#Mcap", "Reason"], s.decisions.map(d =>
+    `<tr><td class="muted">${time(d.at)}</td><td>${coin(d.mint, d.symbol)}</td><td><span class="tag t-${esc(d.decision)}">${esc(d.decision.toUpperCase())}</span></td>
+     <td>${scoreBar(d.score)}</td><td>${parts(d.components)}</td><td class="num">$${Math.round(d.mcap_usd).toLocaleString()}</td>
+     <td class="reason" title="${esc(Object.entries(d.details || {}).map(([k, v]) => k + ": " + v).join("\n"))}">${esc(d.reason)}</td></tr>`), "No decisions yet.");
+
+  const gmax = Math.max(1, ...s.gate_stats.map(g => g[1]));
+  $("gates").innerHTML = s.gate_stats.length ? s.gate_stats.map(([g, n]) =>
+    `<div class="gate"><span class="g" title="${esc(g)}">${esc(g)}</span><span class="hb" style="width:${Math.round(n / gmax * 90)}px"></span><span class="muted" style="font-family:var(--mono)">${n}</span></div>`).join("") : '<div class="empty">Nothing rejected yet.</div>';
+
+  $("closed").innerHTML = table(["Closed", "Coin", "#Held", "#Cost SOL", "#PnL", "#Peak", "Exit"], s.closed.map(c =>
+    `<tr><td class="muted">${time(c.closed_at)}</td><td>${coin(c.mint, c.symbol)}</td><td class="num">${ago(c.closed_at - c.opened_at)}</td>
+     <td class="num">${(c.cost_sol || 0).toFixed(4)}</td><td class="num ${cls(c.pnl_usd)}">${usd(c.pnl_usd, true)}</td>
+     <td class="num">${(c.peak_mult || 1).toFixed(2)}x</td><td class="reason">${esc(c.exit_reason)}</td></tr>`), "No closed trades yet.");
+
+  const L = s.learner;
+  let lr = `<pre>weights   ${PARTS.map(p => `${p} ${s.weights[p]}`).join(" · ")}\nthreshold ${s.buy_threshold}</pre>`;
+  if (L) {
+    const rep = JSON.parse(L.report_json || "{}");
+    $("learnAt").textContent = "last run " + time(L.at) + (L.applied ? " · applied" : "");
+    lr += `<pre>${esc(rep.reason || "")}\n\nsamples ${rep.samples ?? 0} · passed gates ${rep.passed_gates ?? 0} · 2x hits ${rep.positives ?? 0}` +
+      (rep.base_rate != null ? ` · base 2x rate ${(rep.base_rate * 100).toFixed(1)}%` : "") +
+      (rep.current && rep.proposed ? `\ncurrent  ${rep.current.val_trades} trades, ${rep.current.val_pnl_units} units\nproposed ${rep.proposed.val_trades} trades, ${rep.proposed.val_pnl_units} units @ ${rep.proposed.threshold}` : "") +
+      ((rep.gate_report || []).length ? "\n\nmissed 2x by gate:\n" + rep.gate_report.slice(0, 6).map(g => `  ${g.gate}: ${g.would_have_hit_2x}/${g.rejected}`).join("\n") : "") + "</pre>";
+  } else {
+    lr += '<div class="empty">The learner runs every hour once enough tokens have known outcomes.</div>';
+  }
+  $("learner").innerHTML = lr;
+
+  $("events").innerHTML = table(["Time", "Level", "Message"], s.events.map(e =>
+    `<tr><td class="muted">${time(e.at)}</td><td class="${e.level === "error" ? "neg" : e.level === "warn" ? "" : "muted"}">${esc(e.level)}</td><td class="reason">${esc(e.msg)}</td></tr>`), "No events yet.");
+}
+
+async function loop() {
+  try { render(await api("/api/state")); }
+  catch (e) { $("status").innerHTML = `<span class="neg">dashboard error ${esc(e.message)}</span>`; }
+  setTimeout(loop, 1000);
+}
+$("pauseBtn").onclick = () => api("/api/pause", "POST");
+$("resumeBtn").onclick = () => api("/api/resume", "POST").catch(e => alert("Resume refused: " + e.message));
+$("killBtn").onclick = () => { if (confirm("Kill switch: stop buying and SELL every open position now?")) api("/api/kill", "POST"); };
+loop();
+</script>
+</body>
+</html>
