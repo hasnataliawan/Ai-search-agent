@@ -41,6 +41,9 @@ kill switch (dashboard button, or create the file `state/STOP`).
 
 ## Setup
 
+Quick way: read `START_HERE.txt` and use the one-click scripts (`setup.bat` / `check.bat` / `paper.bat` / `demo.bat` on Windows, the `.sh` versions on Mac/Linux).
+Manual way:
+
 ```bash
 cd apps/memecoin_bot
 python3 -m venv .venv && . .venv/bin/activate
