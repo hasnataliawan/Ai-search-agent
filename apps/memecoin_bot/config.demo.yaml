@@ -1,0 +1,18 @@
+# Demo: points the bot at tools/fake_market.py (fake data on localhost). Paper mode only.
+mode: paper
+db_path: state/demo.db
+feed:
+  url: ws://127.0.0.1:8765
+rpc:
+  url: http://127.0.0.1:8766/rpc
+sol_price:
+  url: http://127.0.0.1:8766/price
+  refresh_s: 10
+learning:
+  learned_path: state/demo_learned.json
+evaluation:
+  outcome_window_s: 120
+exits:
+  max_hold_s: 120
+dashboard:
+  port: 8787
