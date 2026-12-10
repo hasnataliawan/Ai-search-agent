@@ -1,0 +1,61 @@
+MEMEBOT - START HERE
+====================
+
+This folder is the whole bot. Keep everything together in this one folder.
+
+YOU NEED
+  - Python 3.10 or newer: https://www.python.org/downloads/
+    (Windows: tick "Add python.exe to PATH" when installing)
+  - Internet connection
+
+STEP 1 - SETUP (one time)
+  Windows:    double-click  setup.bat
+  Mac/Linux:  open Terminal in this folder and run   ./setup.sh
+  It installs everything into a ".venv" folder here and runs 35 tests. All should pass.
+
+STEP 2 - CHECK THE REAL APIs
+  Windows:    double-click  check.bat
+  Mac/Linux:  ./check.sh
+  It connects to pump.fun data (PumpPortal), Solana, metadata and the SOL price, and
+  prints PASS or FAIL for each. Some parts could not be tested when the bot was built,
+  so if anything says FAIL, stop and fix that first (send me the output).
+
+STEP 3 - PAPER TRADING (fake money, real coins)
+  Windows:    double-click  paper.bat
+  Mac/Linux:  ./paper.sh    then open http://127.0.0.1:8787 in your browser
+  Leave it running for several days. Stop it with Ctrl+C.
+  Emergency stop at any time: the "Kill switch" button on the dashboard.
+
+OPTIONAL - DEMO WITH A FAKE MARKET (made-up data, just to see it work)
+  Windows:    double-click  demo.bat
+  Mac/Linux:  ./demo.sh
+
+SETTINGS
+  Open config.yaml in any text editor (Notepad is fine). Every setting has a comment.
+  Budget starts at $10, $3 per trade, sell at 2x, stop loss -35%.
+
+FASTER, MORE RELIABLE DATA (recommended)
+  The free public Solana RPC is slow and limited. Get a free RPC key (Helius, QuickNode,
+  Triton...) and paste the full URL into config.yaml under  rpc: url:
+
+X / TWITTER CHECKS (optional, paid)
+  Needs an X API bearer token. Set it as an environment variable named X_BEARER_TOKEN
+  (never put it in a file you share), then set  social: provider: x_api  in config.yaml.
+
+REAL MONEY (LIVE MODE) - ONLY AFTER PAPER RESULTS YOU TRUST
+  Read README.md, section "Live mode", first. Short version:
+    1. python -m memebot wallet new      (creates a NEW wallet just for the bot)
+    2. send only money you can lose completely (e.g. $10 of SOL) to that address
+    3. the bot refuses live mode until 20 paper trades are finished and you set
+       MEMEBOT_LIVE_CONFIRM=I_ACCEPT_I_CAN_LOSE_IT_ALL
+    4. set  mode: live  in config.yaml and start it
+  Never put your main wallet or seed phrase anywhere near this bot.
+  The file state/wallet.json is the bot wallet's private key: never share it.
+
+FOLDERS CREATED WHILE IT RUNS
+  .venv/   installed packages (delete it and run setup again if something breaks)
+  state/   database, bankroll, learned settings, bot wallet
+  data/    recorded feed files for replay/backtesting
+
+Full documentation: README.md
+This is not financial advice. Most new memecoins go to zero.
