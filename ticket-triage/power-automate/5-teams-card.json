@@ -1,0 +1,44 @@
+{
+  "$schema": "http://adaptivecards.io/schemas/adaptive-card.json",
+  "type": "AdaptiveCard",
+  "version": "1.4",
+  "body": [
+    {
+      "type": "TextBlock",
+      "text": "@{outputs('Priority')} · @{body('Parse_triage')?['title']}",
+      "weight": "Bolder",
+      "size": "Medium",
+      "wrap": true
+    },
+    {
+      "type": "FactSet",
+      "facts": [
+        {
+          "title": "Team",
+          "value": "@{outputs('Team')}"
+        },
+        {
+          "title": "Category",
+          "value": "@{body('Parse_triage')?['category']} (@{body('Parse_triage')?['ticket_type']})"
+        },
+        {
+          "title": "Impact / urgency",
+          "value": "@{body('Parse_triage')?['impact']} / @{body('Parse_triage')?['urgency']}"
+        },
+        {
+          "title": "Ticket",
+          "value": "@{body('Create_Jira_issue')?['key']}"
+        },
+        {
+          "title": "Needs human",
+          "value": "@{outputs('Needs_human')}"
+        }
+      ]
+    },
+    {
+      "type": "TextBlock",
+      "text": "@{body('Parse_triage')?['summary']}",
+      "wrap": true
+    }
+  ]
+}

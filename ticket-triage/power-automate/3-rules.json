@@ -1,0 +1,22 @@
+{
+  "matrix": {
+    "high/high": "P1",
+    "high/medium": "P2",
+    "medium/high": "P2",
+    "high/low": "P3",
+    "medium/medium": "P3",
+    "low/high": "P3",
+    "medium/low": "P4",
+    "low/medium": "P4",
+    "low/low": "P4"
+  },
+  "teams": {
+    "access": "Identity & Access",
+    "hardware": "Field Support",
+    "software": "Application Support",
+    "network": "Network Team",
+    "email_collaboration": "Microsoft 365 Team",
+    "security": "Security Team",
+    "other": "Service Desk (manual triage)"
+  }
+}

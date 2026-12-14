@@ -1,0 +1,67 @@
+{
+  "fields": {
+    "project": {
+      "key": "IT"
+    },
+    "issuetype": {
+      "name": "Task"
+    },
+    "summary": "[@{outputs('Priority')}] @{body('Parse_triage')?['title']}",
+    "labels": [
+      "ai-triage",
+      "@{body('Parse_triage')?['category']}",
+      "@{toLower(outputs('Priority'))}"
+    ],
+    "description": {
+      "type": "doc",
+      "version": 1,
+      "content": [
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Summary: @{body('Parse_triage')?['summary']}"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Team: @{outputs('Team')} | Type: @{body('Parse_triage')?['ticket_type']} | Impact / urgency: @{body('Parse_triage')?['impact']} / @{body('Parse_triage')?['urgency']}"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Needs human review: @{outputs('Needs_human')} | Why: @{body('Parse_triage')?['reasoning']}"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Suggested reply: @{body('Parse_triage')?['suggested_reply']}"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "content": [
+            {
+              "type": "text",
+              "text": "Original request: @{outputs('Ticket_text')}"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}
