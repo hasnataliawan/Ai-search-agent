@@ -1,0 +1,7 @@
+.env
+*.db
+tickets.csv
+__pycache__/
+.pytest_cache/
+.venv/
+venv/

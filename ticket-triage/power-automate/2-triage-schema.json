@@ -1,0 +1,99 @@
+{
+  "type": "object",
+  "description": "What the model returns. Facts only: business rules (priority, team) are decided in code.",
+  "title": "LLMTriage",
+  "properties": {
+    "title": {
+      "type": "string",
+      "description": "Short ticket title in English, max 10 words",
+      "title": "Title"
+    },
+    "summary": {
+      "type": "string",
+      "description": "2-3 sentence summary in English for the support agent",
+      "title": "Summary"
+    },
+    "ticket_type": {
+      "enum": [
+        "incident",
+        "service_request",
+        "question"
+      ],
+      "description": "incident = something is broken; service_request = asking for something new; question = asking how/whether to do something",
+      "title": "Ticket Type"
+    },
+    "category": {
+      "enum": [
+        "access",
+        "hardware",
+        "software",
+        "network",
+        "email_collaboration",
+        "security",
+        "other"
+      ],
+      "title": "Category"
+    },
+    "impact": {
+      "enum": [
+        "high",
+        "medium",
+        "low"
+      ],
+      "description": "How many people or how much of the business is affected: high = whole site, department, customers or a security/data breach; medium = a team, floor or several people; low = one person",
+      "title": "Impact"
+    },
+    "urgency": {
+      "enum": [
+        "high",
+        "medium",
+        "low"
+      ],
+      "description": "How time-critical it is: high = work is blocked now or a deadline is today; medium = degraded or needed within days; low = a workaround exists or no hurry",
+      "title": "Urgency"
+    },
+    "language": {
+      "type": "string",
+      "description": "ISO 639-1 code of the language the requester wrote in, e.g. en, fi, sv",
+      "title": "Language"
+    },
+    "affected_system": {
+      "type": "string",
+      "description": "The system, app or device involved, or an empty string if unknown",
+      "title": "Affected System"
+    },
+    "suggested_reply": {
+      "type": "string",
+      "description": "A short, friendly first reply to the requester in their own language. Never ask for passwords. Do not promise a fix time.",
+      "title": "Suggested Reply"
+    },
+    "confidence": {
+      "enum": [
+        "high",
+        "medium",
+        "low"
+      ],
+      "description": "How sure you are about category and priority",
+      "title": "Confidence"
+    },
+    "reasoning": {
+      "type": "string",
+      "description": "One sentence explaining the category, impact and urgency choice",
+      "title": "Reasoning"
+    }
+  },
+  "additionalProperties": false,
+  "required": [
+    "title",
+    "summary",
+    "ticket_type",
+    "category",
+    "impact",
+    "urgency",
+    "language",
+    "affected_system",
+    "suggested_reply",
+    "confidence",
+    "reasoning"
+  ]
+}

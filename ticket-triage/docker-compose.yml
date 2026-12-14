@@ -1,0 +1,31 @@
+# n8n + Postgres for the n8n version of the project.
+#   docker compose up -d     then open http://localhost:5678
+# The tickets table is created from sql/schema.sql the first time Postgres starts.
+services:
+  n8n:
+    image: docker.n8n.io/n8nio/n8n:latest   # pin the version you tested, e.g. :2.50.11
+    ports:
+      - "5678:5678"
+    environment:
+      - GENERIC_TIMEZONE=Europe/Helsinki
+      - TZ=Europe/Helsinki
+    volumes:
+      - n8n_data:/home/node/.n8n
+    depends_on:
+      - postgres
+
+  postgres:
+    image: postgres:16
+    environment:
+      - POSTGRES_USER=triage
+      - POSTGRES_PASSWORD=change-me
+      - POSTGRES_DB=triage
+    ports:
+      - "5432:5432"   # lets Power BI on your computer connect
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+      - ./sql/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+
+volumes:
+  n8n_data:
+  pg_data:
