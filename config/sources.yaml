@@ -1,0 +1,22 @@
+# Where the agent looks. Each entry is one search or one company careers page.
+# Duunitori searches cover most Finnish employers; Greenhouse and Lever entries
+# cover single companies that host their careers page there.
+sources:
+  - type: duunitori
+    search: tekoäly trainee      # "AI trainee"
+  - type: duunitori
+    search: AI automation
+  - type: duunitori
+    search: harjoittelija software
+  - type: duunitori
+    search: junior developer english
+
+  # Add companies whose careers page runs on Greenhouse or Lever.
+  # The board name is the last part of their jobs URL, for example
+  # boards.greenhouse.io/<board> or jobs.lever.co/<company>.
+  # - type: greenhouse
+  #   board: examplecompany
+  #   name: Example Company
+  # - type: lever
+  #   company: examplecompany
+  #   name: Example Company
