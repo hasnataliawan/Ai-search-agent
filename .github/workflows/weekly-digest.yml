@@ -1,0 +1,44 @@
+name: weekly job digest
+
+on:
+  schedule:
+    - cron: "0 6 * * 1"   # Mondays 06:00 UTC = 08:00 in Finland (winter time)
+  workflow_dispatch:      # also runnable by hand from the Actions tab
+
+permissions:
+  contents: write         # to commit the new digest back to the repo
+
+concurrency:
+  group: weekly-digest
+  cancel-in-progress: false
+
+jobs:
+  digest:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+
+      - name: Find, filter and score new listings
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          if [ -n "$ANTHROPIC_API_KEY" ]; then
+            python -m job_hunt_agent --notify -v
+          else
+            echo "No ANTHROPIC_API_KEY secret set, using free keyword scoring"
+            python -m job_hunt_agent --no-llm --notify -v
+          fi
+
+      - name: Save digest and seen-list
+        run: |
+          git config user.name "job-hunt-agent"
+          git config user.email "job-hunt-agent@users.noreply.github.com"
+          git add digests data
+          git diff --cached --quiet || git commit -m "Weekly job digest $(date -u +%F)"
+          git push

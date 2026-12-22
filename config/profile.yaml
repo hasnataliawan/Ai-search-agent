@@ -1,0 +1,59 @@
+# Who the agent is searching for. Edit this to match your real CV:
+# the scorer compares every listing against it.
+summary: >
+  Software development student in a two-year, project-based programme in Finland.
+  Builds full-stack web apps in Go and automation tools in Python (Playwright
+  scrapers, aiohttp dashboards, Telegram bots) and LLM agents. New to paid tech
+  work; learning fast through real projects. Elementary Finnish.
+wants: >
+  Internship, trainee or junior role in AI automation, AI engineering, data or
+  software development in Finland (or hybrid in Scandinavia), workable in English.
+skills:
+  - Python
+  - Go
+  - JavaScript
+  - SQL
+  - SQLite
+  - HTML
+  - CSS
+  - REST API
+  - aiohttp
+  - Playwright
+  - Git
+  - Telegram bots
+  - automation
+  - web scraping
+  - LLM
+  - Claude API
+languages:
+  - English (full professional)
+  - Finnish (elementary)
+  - Urdu (native)
+  - Hindi (professional working)
+# Only listings in these places are kept (matched against the listing's location text).
+locations:
+  - Finland
+  - Helsinki
+  - Espoo
+  - Vantaa
+  - Tampere
+  - Turku
+  - Oulu
+  - Joensuu
+  - Jyväskylä
+  - Stockholm
+  - Remote
+  - Hybrid
+# At least one of these must appear in the title or description.
+keywords:
+  - ai
+  - automation
+  - machine learning
+  - data
+  - developer
+  - software
+  - python
+  - llm
+  - trainee
+  - intern
+allow_senior: false
