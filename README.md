@@ -4,7 +4,7 @@ An AI agent that finds English-friendly AI and automation internships in Finland
 
 I built it because checking Duunitori, company career pages and LinkedIn by hand every day took me hours, and most listings needed fluent Finnish or five years of experience.
 
-> **Result line:** _screens ~N listings a week and shortlists the top 10 for review._ (Fill in N after the first few weekly runs.)
+> **Result line:** first live run (22 Dec 2026) checked 48 Duunitori listings and filtered out 36 automatically (17 senior, 14 needing Finnish, 4 wrong location, 1 written in Finnish), leaving 12 to score.
 
 <!-- Add a demo GIF here: record `python -m job_hunt_agent --sample --no-llm` in a terminal. -->
 
@@ -103,6 +103,7 @@ tests/
 ## What I learned / next steps
 
 - Cheap rules before the LLM cut most of the noise and most of the cost.
+- Duunitori's API returns only the start of each description, so a few Finnish-only roles slip through the filter. Next: fetch the full listing page for the jobs that pass.
 - Next: a cover-letter draft for each top match (from my real CV only, approved by me before sending), and more sources.
 
 The wider plan this project started from is in [PLAN.md](PLAN.md).
