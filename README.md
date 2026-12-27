@@ -1,5 +1,7 @@
 # Job Hunt Agent
 
+![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white) ![Claude API](https://img.shields.io/badge/Claude_API-D97757?logo=anthropic&logoColor=white) ![SQLite](https://img.shields.io/badge/SQLite-003B57?logo=sqlite&logoColor=white) ![GitHub Actions](https://img.shields.io/badge/GitHub_Actions-2088FF?logo=githubactions&logoColor=white) ![pytest](https://img.shields.io/badge/pytest-0A9EDC?logo=pytest&logoColor=white) ![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)
+
 An AI agent that finds English-friendly AI and automation internships in Finland, throws out the ones that don't fit, and scores the rest against my profile with Claude. Every Monday it writes a short digest of the best new matches and can send them to my phone.
 
 I built it because checking Duunitori, company career pages and LinkedIn by hand every day took me hours, and most listings needed fluent Finnish or five years of experience.
@@ -40,6 +42,16 @@ From `python -m job_hunt_agent --sample --no-llm` (bundled sample listings, free
 Filtered out: 1 needs Finnish, 1 senior role, 1 listing is in Finnish.
 
 With Claude scoring, the "Why" column reads like _"Entry-level AI role in English that asks for Python and RAG; a student fits."_
+
+## Built with
+
+- **Python 3.10+**: language
+- **Claude API (structured outputs, prompt caching)**: AI
+- **httpx, BeautifulSoup**: scraping
+- **Pydantic, PyYAML**: data and config
+- **SQLite**: seen-list
+- **GitHub Actions**: weekly schedule
+- **pytest**: tests
 
 ## Run it
 
@@ -107,3 +119,11 @@ tests/
 - Next: a cover-letter draft for each top match (from my real CV only, approved by me before sending), and more sources.
 
 The wider plan this project started from is in [PLAN.md](PLAN.md).
+
+## Contributing
+
+This is a portfolio project, but issues and suggestions are welcome. To propose a change, open an issue first, then a pull request from a branch with a short description and passing tests.
+
+## License
+
+[MIT](LICENSE).
