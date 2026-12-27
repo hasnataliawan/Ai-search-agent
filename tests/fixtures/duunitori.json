@@ -1,0 +1,4 @@
+{"count": 2, "next": null, "results": [
+  {"heading": "AI Trainee", "slug": "ai-trainee-123", "company_name": "Acme Oy", "municipality_name": "Helsinki", "date_posted": "2026-12-20T08:00:00+02:00", "descr": "<p>Work with <b>Python</b> and LLM agents. English is our working language.</p>"},
+  {"heading": "Myyjä", "slug": "myyja-9", "company_name": "Kauppa Oy", "municipality_name": "Oulu", "date_posted": "2026-12-19T08:00:00+02:00", "descr": "<p>Sujuva suomen kieli vaaditaan.</p>"}
+]}

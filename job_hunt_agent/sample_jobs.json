@@ -1,0 +1,16 @@
+[
+  {"source": "sample", "title": "Summer Trainee, AI Specialist (UPM AI Program)", "company": "UPM", "location": "Helsinki", "url": "https://duunitori.fi/tyopaikat/tyo/summer-trainee-ai-specialist-upm-ai-program-suspm-20791601", "posted": "2026-12-15",
+   "description": "Join our AI program as a summer trainee. You will build AI solutions with Python and data tools, use Git, and work with generative AI, RAG and Copilot Studio. We are looking for students or recent graduates. No Finnish required, the working language is English."},
+  {"source": "sample", "title": "Summer Trainee, Digital and AI Service Management", "company": "Metsä Group", "location": "Espoo", "url": "https://duunitori.fi/tyopaikat/tyo/summer-jobs-at-metsa-summer-trainee-digital-and-ai-service-management-smset-20788258", "posted": "2026-12-14",
+   "description": "Help us improve IT service management with automation and AI tools. Experience with Power Platform or AI assistants is a plus. Excellent English needed. Part of the work can be done remotely."},
+  {"source": "sample", "title": "Web Developer Trainee", "company": "Framery", "location": "Tampere", "url": "https://www.jobly.fi/en/job/web-developer-trainee-2813278", "posted": "2026-12-12",
+   "description": "Build and maintain our websites with JavaScript, React and APIs. Hybrid, three days a week at the office. Please include a link to your GitHub or portfolio. The working language is English."},
+  {"source": "sample", "title": "Tech Trainee 2027-28: AI Engineer (AIOps)", "company": "SEB", "location": "Stockholm", "url": "https://se.indeed.com/viewjob?jk=8d9b8ae98a91dc82", "posted": "2026-12-10",
+   "description": "A trainee program for people with a degree or a two-year vocational IT education. You will automate IT operations with Python, machine learning and LLM agents, monitoring and incident data."},
+  {"source": "sample", "title": "AI-assisted Software Developer Trainee", "company": "Insta Group", "location": "Tampere", "url": "", "posted": "2026-12-11",
+   "description": "Develop secure software with AI tools. Excellent Finnish language skills and a security clearance are required."},
+  {"source": "sample", "title": "Senior Machine Learning Engineer", "company": "Example Oy", "location": "Helsinki", "url": "", "posted": "2026-12-09",
+   "description": "Lead the design of ML systems in production. 6+ years of experience with Python, PyTorch and Kubernetes."},
+  {"source": "sample", "title": "Ohjelmistokehittäjä harjoittelija", "company": "Esimerkki Oy", "location": "Turku", "url": "", "posted": "2026-12-08",
+   "description": "Haemme harjoittelijaa ohjelmistokehityksen tiimiin. Sinulla on kokemusta PHP:stä ja JavaScriptistä ja olet kiinnostunut oppimaan. Tarjoamme mukavan työympäristön ja mahdollisuuden kehittyä. Työ on Turussa ja voit tehdä myös etätyötä. Meillä on rento tiimi ja hyvä henki, ja tehtävä sopii opiskelijalle."}
+]
